@@ -20,7 +20,8 @@ permissions:
 jobs:
   check:
     name: Windows Security and the installer
-    if: github.event_name == 'workflow_dispatch' || github.event.label.name == 'defender-check'
+    # GitHub only: the Gitea copy (git.comley.dev) has no runner for this OS, so it would wait forever.
+    if: github.server_url == 'https://github.com' && (github.event_name == 'workflow_dispatch' || github.event.label.name == 'defender-check')
     runs-on: windows-latest
     timeout-minutes: 75
     steps:

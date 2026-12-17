@@ -149,7 +149,8 @@ jobs:
   mac:
     name: macOS arm64 + x64 (sign, notarize, staple)
     needs: prepare
-    if: needs.prepare.outputs.should_release == 'true'
+    # GitHub only: the Gitea copy (git.comley.dev) has no runner for this OS, so it would wait forever.
+    if: github.server_url == 'https://github.com' && (needs.prepare.outputs.should_release == 'true')
     runs-on: macos-15
     timeout-minutes: 90
     steps:
@@ -358,7 +359,8 @@ jobs:
   windows:
     name: Windows x64
     needs: prepare
-    if: needs.prepare.outputs.should_release == 'true'
+    # GitHub only: the Gitea copy (git.comley.dev) has no runner for this OS, so it would wait forever.
+    if: github.server_url == 'https://github.com' && (needs.prepare.outputs.should_release == 'true')
     runs-on: windows-latest
     timeout-minutes: 30
     steps:

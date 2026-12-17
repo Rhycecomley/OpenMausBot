@@ -48,6 +48,8 @@ jobs:
           retention-days: 14
 
   smoke:
+    # GitHub only: the Gitea copy (git.comley.dev) has no runner for this OS, so it would wait forever.
+    if: github.server_url == 'https://github.com'
     name: Cold-start and restart on Windows
     needs: build
     runs-on: windows-latest

@@ -26,6 +26,8 @@ permissions:
 
 jobs:
   package:
+    # GitHub only: the Gitea copy (git.comley.dev) has no runner for this OS, so it would wait forever.
+    if: github.server_url == 'https://github.com'
     name: NSIS installer
     runs-on: windows-latest
     timeout-minutes: 30
