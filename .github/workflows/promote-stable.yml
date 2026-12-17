@@ -37,6 +37,8 @@ concurrency:
 
 jobs:
   promote:
+    # GitHub only: not worth running on the Gitea mirror (git.comley.dev).
+    if: github.server_url == 'https://github.com'
     name: Point stable at the release
     runs-on: ubuntu-24.04
     timeout-minutes: 15

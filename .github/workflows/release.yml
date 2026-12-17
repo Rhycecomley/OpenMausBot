@@ -50,6 +50,8 @@ permissions:
 
 jobs:
   prepare:
+    # GitHub only: not worth running on the Gitea mirror (git.comley.dev).
+    if: github.server_url == 'https://github.com'
     name: Pin the release commit
     runs-on: ubuntu-24.04
     timeout-minutes: 5
@@ -117,7 +119,8 @@ jobs:
     # branch afterwards.
     name: CI passed on the release commit
     needs: prepare
-    if: needs.prepare.outputs.should_release == 'true'
+    # GitHub only: not worth running on the Gitea mirror (git.comley.dev).
+    if: github.server_url == 'https://github.com' && (needs.prepare.outputs.should_release == 'true')
     runs-on: ubuntu-24.04
     timeout-minutes: 180
     permissions:
@@ -149,7 +152,7 @@ jobs:
   mac:
     name: macOS arm64 + x64 (sign, notarize, staple)
     needs: prepare
-    # GitHub only: the Gitea copy (git.comley.dev) has no runner for this OS, so it would wait forever.
+    # GitHub only: not worth running on the Gitea mirror (git.comley.dev).
     if: github.server_url == 'https://github.com' && (needs.prepare.outputs.should_release == 'true')
     runs-on: macos-15
     timeout-minutes: 90
@@ -359,7 +362,7 @@ jobs:
   windows:
     name: Windows x64
     needs: prepare
-    # GitHub only: the Gitea copy (git.comley.dev) has no runner for this OS, so it would wait forever.
+    # GitHub only: not worth running on the Gitea mirror (git.comley.dev).
     if: github.server_url == 'https://github.com' && (needs.prepare.outputs.should_release == 'true')
     runs-on: windows-latest
     timeout-minutes: 30
@@ -435,7 +438,8 @@ jobs:
   linux:
     name: Ubuntu 24.04 x64
     needs: prepare
-    if: needs.prepare.outputs.should_release == 'true'
+    # GitHub only: not worth running on the Gitea mirror (git.comley.dev).
+    if: github.server_url == 'https://github.com' && (needs.prepare.outputs.should_release == 'true')
     runs-on: ubuntu-24.04
     timeout-minutes: 40
     steps:
@@ -526,7 +530,8 @@ jobs:
   assemble:
     name: Assemble the draft and verify every feed
     needs: [prepare, ci, mac, windows, linux]
-    if: needs.prepare.outputs.should_release == 'true'
+    # GitHub only: not worth running on the Gitea mirror (git.comley.dev).
+    if: github.server_url == 'https://github.com' && (needs.prepare.outputs.should_release == 'true')
     runs-on: ubuntu-24.04
     timeout-minutes: 30
     concurrency:

@@ -9,7 +9,7 @@ permissions:
 
 jobs:
   windows:
-    # GitHub only: the Gitea copy (git.comley.dev) has no runner for this OS, so it would wait forever.
+    # GitHub only: not worth running on the Gitea mirror (git.comley.dev).
     if: github.server_url == 'https://github.com'
     name: Windows shared terminal
     runs-on: windows-latest

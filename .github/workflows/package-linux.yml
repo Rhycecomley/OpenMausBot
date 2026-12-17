@@ -20,6 +20,8 @@ permissions:
 
 jobs:
   package:
+    # GitHub only: not worth running on the Gitea mirror (git.comley.dev).
+    if: github.server_url == 'https://github.com'
     name: DEB + RPM + AppImage (Ubuntu 24.04 x64)
     runs-on: ubuntu-24.04
     timeout-minutes: 30

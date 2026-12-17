@@ -18,6 +18,8 @@ permissions:
 
 jobs:
   build:
+    # GitHub only: not worth running on the Gitea mirror (git.comley.dev).
+    if: github.server_url == 'https://github.com'
     name: Build reviewed Windows browser
     runs-on: ubuntu-24.04
     timeout-minutes: 45
@@ -48,7 +50,7 @@ jobs:
           retention-days: 14
 
   smoke:
-    # GitHub only: the Gitea copy (git.comley.dev) has no runner for this OS, so it would wait forever.
+    # GitHub only: not worth running on the Gitea mirror (git.comley.dev).
     if: github.server_url == 'https://github.com'
     name: Cold-start and restart on Windows
     needs: build

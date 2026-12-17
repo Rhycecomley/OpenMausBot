@@ -799,12 +799,13 @@ if (process.argv[1] && resolve(process.argv[1]) === fileURLToPath(import.meta.ur
       console.warn(`CI scope: using main's checks because the push diff or its CI is unavailable: ${error.message}`);
     }
   }
-  // A copy of this repo on another forge (the Gitea mirror at git.comley.dev) has Linux x64 runners only:
+  // A copy of this repo on another forge (the Gitea mirror at git.comley.dev, where ci.yml sets OMB_CI_LINUX_ONLY)
+  // has Linux x64 runners only:
   // Windows, macOS and arm64 jobs would wait there forever, so it runs the Linux checks alone.
-  const otherForge = Boolean(process.env.GITHUB_SERVER_URL) && process.env.GITHUB_SERVER_URL !== "https://github.com";
+  const otherForge = process.env.OMB_CI_LINUX_ONLY === "true";
   if (otherForge) {
     vitestOs = LINUX_OS;
-    scope = { ...scope, checks: scope.checks.filter((check) => !["windows-cua", "electron-smokes", "cloudflared-linux-arm64"].includes(check)) };
+    scope = { ...scope, checks: scope.checks.filter((check) => !["windows-cua", "electron-smokes", "cloudflared-linux-arm64", "package-linux"].includes(check)) };
   }
   const linuxInStatic = process.env.OMB_CI_LINUX_IN_STATIC === "true";
   const options = fewerShards ? { lane, skip: deferred } : {};

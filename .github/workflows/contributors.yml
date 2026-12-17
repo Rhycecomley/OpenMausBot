@@ -14,9 +14,8 @@ permissions: {}
 jobs:
   cla:
     name: CLA for enterprise/ changes
-    if: >-
-      (github.event_name == 'pull_request_target' && !contains(fromJSON('["OWNER","MEMBER"]'), github.event.pull_request.author_association))
-      || (github.event_name == 'issue_comment' && github.event.issue.pull_request && contains(github.event.comment.body, 'I have read the CLA Document and I hereby sign the CLA'))
+    # GitHub only: not worth running on the Gitea mirror (git.comley.dev).
+    if: github.server_url == 'https://github.com' && ((github.event_name == 'pull_request_target' && !contains(fromJSON('["OWNER","MEMBER"]'), github.event.pull_request.author_association)) || (github.event_name == 'issue_comment' && github.event.issue.pull_request && contains(github.event.comment.body, 'I have read the CLA Document and I hereby sign the CLA')))
     runs-on: ubuntu-latest
     timeout-minutes: 5
     permissions:

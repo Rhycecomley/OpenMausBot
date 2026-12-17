@@ -19,6 +19,8 @@ concurrency:
 
 jobs:
   e2e:
+    # GitHub only: not worth running on the Gitea mirror (git.comley.dev).
+    if: github.server_url == 'https://github.com'
     name: install, start, update and roll back on Ubuntu 24.04
     runs-on: ubuntu-24.04
     timeout-minutes: 40

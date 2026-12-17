@@ -97,6 +97,8 @@ jobs:
         env:
           GH_TOKEN: ${{ github.token }}
           OMB_CI_LINUX_IN_STATIC: ${{ runner.environment == 'self-hosted' }}
+          # Gitea mirror: Linux x64 runners only, so only the Linux checks are selected there.
+          OMB_CI_LINUX_ONLY: ${{ github.server_url != 'https://github.com' }}
         run: node scripts/ci-scope.mjs
       - run: pnpm install --frozen-lockfile
       - name: Verify CI selection and documentation references

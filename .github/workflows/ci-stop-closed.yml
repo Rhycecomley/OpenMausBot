@@ -19,6 +19,8 @@ concurrency:
 
 jobs:
   stop:
+    # GitHub only: not worth running on the Gitea mirror (git.comley.dev).
+    if: github.server_url == 'https://github.com'
     name: stop this PR's CI
     runs-on: ubuntu-latest
     timeout-minutes: 1

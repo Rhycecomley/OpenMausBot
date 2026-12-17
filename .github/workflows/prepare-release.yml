@@ -28,6 +28,8 @@ concurrency:
 
 jobs:
   prepare:
+    # GitHub only: not worth running on the Gitea mirror (git.comley.dev).
+    if: github.server_url == 'https://github.com'
     name: Open the version-bump PR
     runs-on: ubuntu-24.04
     timeout-minutes: 5
