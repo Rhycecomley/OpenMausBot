@@ -37,6 +37,9 @@ permissions:
 
 jobs:
   build-and-smoke:
+    # Gitea copy (git.comley.dev): a tag push builds nothing here; a bulk tag
+    # sync once queued hundreds of builds on the one self-hosted runner.
+    if: github.server_url == 'https://github.com' || !startsWith(github.ref, 'refs/tags/')
     name: build image + boot smoke
     runs-on: ubuntu-latest
     timeout-minutes: 25
@@ -611,6 +614,9 @@ jobs:
           docker builder prune -f --filter until=24h || true
 
   arm64-smoke:
+    # Gitea copy (git.comley.dev): a tag push builds nothing here; a bulk tag
+    # sync once queued hundreds of builds on the one self-hosted runner.
+    if: github.server_url == 'https://github.com' || !startsWith(github.ref, 'refs/tags/')
     name: arm64 image + boot smoke
     # Raspberry Pi 4/5 and ARM servers pull the arm64 image; GitHub's ARM
     # runner builds it natively and proves the server, the UI, the Data
