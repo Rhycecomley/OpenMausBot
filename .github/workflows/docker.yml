@@ -595,6 +595,20 @@ jobs:
                   assert len(tunnel) == 1 and tunnel[0].uid == 0 and tunnel[0].mode & 0o7777 == 0o755, "cloudflared is not one root-owned 0755 binary"
               print(f"{path}: {len(files)} files, each once; no build cache; {native[0]}")
           PY
+      - name: Clean up the host's Docker (self-hosted runner shares the host daemon)
+        # On a runner that shares its host's Docker, each run re-tags the :ci
+        # images and leaves the last ones dangling (~1.7 GB each), plus its test
+        # containers and build cache. Runs even when a step failed or timed out.
+        if: always()
+        run: |
+          for image in openmausbot:ci omb-cloud-home:ci; do
+            ids=$(docker ps -aq --filter "ancestor=$image")
+            [ -z "$ids" ] || docker rm -f $ids >/dev/null || true
+          done
+          docker rm -f omb omb-ent >/dev/null 2>&1 || true
+          docker compose -f deploy/docker-compose.yml down -v --remove-orphans >/dev/null 2>&1 || true
+          docker image prune -f || true
+          docker builder prune -f --filter until=24h || true
 
   arm64-smoke:
     name: arm64 image + boot smoke
